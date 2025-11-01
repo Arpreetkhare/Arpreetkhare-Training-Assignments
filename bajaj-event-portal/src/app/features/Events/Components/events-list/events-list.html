@@ -1,0 +1,97 @@
+<h1>{{title}}</h1>
+<hr>
+<h1>{{subTitle}}</h1>
+
+@if(events && events.length > 0){
+    @if(childMessage){
+        <p>{{childMessage}}</p>
+    }
+
+<div class="container row">
+  <div class="col-auto">
+    <label for="inputSearch" class="col-form-label">Search Event</label>
+
+  </div>
+  <div class="col-auto">
+    <input type="search" id="inputSearch" class="form-control" placeholder="Search Event" aria-describedby="SearchHelpInline" [(ngModel)]="searchChars" (input)="searchEvents()">
+  </div>
+</div>    
+<table class="table table-hover table-striped">
+    <thead>
+        <tr>
+            @for( clm of clms;track $index){
+              @if(role == 'hr'){
+
+              }
+                <th>{{clm}}</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @for(event of filteredEvents|paginate:{
+            itemsPerPage:pageSize , currentPage:pageNumber
+        }; track $index){
+            <tr>
+                <td><span> {{event.eventCode}}</span></td>
+                <!-- <td><span> {{event.eventName|lowerCaseTrunk}}</span></td> global --> 
+                <td><span> {{event.eventName}}</span></td>
+
+                <td><span> {{event.startDate}}</span></td> <!--  global by using global pipes -->
+                <!-- <td><span> {{event.startDate| date}}</span></td> locally method by using common module-->
+                 
+
+                
+                <td><span> {{event.fees |currency:'INR'}}</span></td>
+
+                <td>
+                    <!-- <button class="btn btn-dark" (click)="onEventSelection(event.eventId)">show details></button> -->
+                     <a class="btn btn-dark" [routerLink]="['/events',event.eventId]">Show Details
+                     </a>
+                </td>
+                @if(role ==="HR"){
+                <td>
+                  <a class="btn btn-dark">Cancel event</a>
+                </td>
+                }
+                
+
+            </tr>
+
+        }
+         @if (
+        (filteredEvents
+          | paginate: { itemsPerPage: pageSize, currentPage: pageNumber }).length ===
+        0
+      ) {
+        <tr>
+          <td colspan="5" class="text-center">No events found on this page</td>
+        </tr>
+      }
+    </tbody>
+</table>
+
+<div class="container text-center">
+    <pagination-controls (pageChange)="pageNumber=($event)"> </pagination-controls>
+</div>
+    
+
+<hr>
+<!-- <button class="btn btn-dark"  (click)="onEventProcessEmit"></button> -->
+    <!-- @if(selectedEventId){
+      @defer () {
+        <bajaj-event-details [eventId]="selectedEventId"  [subtitle]="childSubtitle" (sendConfirmationMessage)="handleChildMsg($event)"></bajaj-event-details>
+       
+    }
+
+    @placeholder(minimum 3000) {
+      <h2>Wait to load....</h2>
+    }
+    @error{
+      <h2>Not loaded!!</h2>
+    } -->
+
+
+<!-- } -->
+}@else {
+    <h1>Hello its not loaded...!!</h1>
+}

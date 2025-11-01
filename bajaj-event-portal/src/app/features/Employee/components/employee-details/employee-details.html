@@ -1,0 +1,36 @@
+<p>employee-details works!</p>
+<p>event-details works!</p>
+
+@if(employee){
+    <!-- <h1>{{title + event.eventName}}</h1>
+    <hr>
+    <h6>{{subtitle}}</h6> -->
+    <table class="table table-hover table-striped">
+        <tbody>
+            <tr>
+                <th>Employee City</th>
+                <td><span> {{employee.city}}</span></td>
+            </tr>
+             <tr>
+                <th>Employee ContactNumber</th>
+                <td><span> {{employee.contactNumber}}</span></td>
+            </tr>
+             <tr>
+                <th>Employee Email</th>
+                <td><span> {{employee.email}}</span></td>
+            </tr>
+             <tr>
+                <th>Employee Name</th>
+                <td><span> {{employee.employeeName}}</span></td>
+            </tr>
+
+           
+
+            <button class="btn btn-primary" (click)="onEventProcessEmit()">Confirm</button>
+             
+        </tbody>
+   
+
+
+    </table>
+}

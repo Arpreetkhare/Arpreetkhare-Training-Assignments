@@ -1,0 +1,13 @@
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s ease-in-out;
+}
+
+.card-img-top:hover {
+  transform: scale(1.03);
+}
+
+.card {
+  border-radius: 1rem;
+}

@@ -1,0 +1,69 @@
+<!-- <h1>{{title}}</h1>
+<hr>
+<h1>{{subTitle}}</h1> -->
+@if(emps && emps.length > 0){
+    @if(childMessage){
+        <p>{{childMessage}}</p>
+    }
+
+<div class="container row">
+  <div class="col-auto">
+    <label for="inputSearch" class="col-form-label">Search Employee</label>
+
+  </div>
+  <div class="col-auto">
+    <input type="search" id="inputSearch" class="form-control" placeholder="Search Employee" aria-describedby="SearchHelpInline" [(ngModel)]="searchChars" (input)="searchEmployee()">
+  </div>
+</div>     
+<table class="table table-hover table-striped">
+    <thead>
+        <tr>
+            @for( em of clms;track $index){
+                <th>{{em}}</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @for(emp of filteredEmployee|paginate:{
+            itemsPerPage:pageSizeEMP , currentPage:pageNumberEMP}; track $index){
+            <tr>
+                <td><span> {{emp.employeeName}}</span></td>
+                <td><span> {{emp.city.toUpperCase()}}</span></td>
+                <td><span> {{emp.email}}</span></td>
+                <td><span> {{emp.phone}}</span></td>
+               <td>
+                    <!-- <button class="btn btn-dark" (click)="onSelectEmployee(emp.employee)">show details></button> -->
+                </td>
+
+            </tr>
+        }
+       
+        
+    </tbody>
+</table>
+<!-- pagination bar -->
+<div class="container text-center">
+    <pagination-controls (pageChange)="pageNumberEMP=($event)"> </pagination-controls>
+</div>
+
+
+
+    @if(selectEmp){
+    @defer(){
+        <bajaj-employee-details [employee]="$any(selectEmp)"  [subTitle]="childSubtitle" (sendConfirmationMessageForEmp)="handleChildMsgForEmp($event)"></bajaj-employee-details>
+        
+    }
+     @placeholder(minimum 3000) {
+      <h2>Wait to load....</h2>
+    }
+    @error{
+      <h2>Not loaded!!</h2>
+    }
+
+}
+
+}
+
+@else {
+    <h2>Try after some time</h2>
+}

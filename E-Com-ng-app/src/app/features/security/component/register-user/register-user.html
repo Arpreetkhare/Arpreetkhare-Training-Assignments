@@ -1,0 +1,142 @@
+<div class="container d-flex justify-content-center align-items-start mt-5 mb-5" style="min-height: 90vh;">
+  <div class="card shadow-lg border-0 rounded-4 p-4 mt-5" style="width: 420px;">
+    <div class="text-center mb-4">
+      <h4 class="fw-bold text-primary mb-1">Bajaj eCommerce Registration</h4>
+      <p class="text-muted mb-0">Create your new account</p>
+    </div>
+
+    <form (ngSubmit)="OnSubmit()" #registerForm="ngForm">
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label for="name" class="form-label fw-semibold">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          minlength="3"
+          placeholder="Enter your full name"
+          class="form-control form-control-lg rounded-3"
+          [(ngModel)]="authreq.name"
+          #name="ngModel"
+        />
+        @if(name.invalid && (name.dirty || name.touched)) {
+          @if(name.errors?.['required']) {
+            <div class="alert alert-danger py-1 mt-2">Name is required!</div>
+          }
+          @if(name.errors?.['minlength']) {
+            <div class="alert alert-danger py-1 mt-2">Name must be at least 3 characters.</div>
+          }
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          email
+          pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+          placeholder="Enter your email"
+          class="form-control form-control-lg rounded-3"
+          [(ngModel)]="authreq.email"
+          #email="ngModel"
+        />
+        @if(email.invalid && (email.dirty || email.touched)) {
+          @if(email.errors?.['required']) {
+            <div class="alert alert-danger py-1 mt-2">Email is required!</div>
+          }
+          @if(email.errors?.['pattern'] || email.errors?.['email']) {
+            <div class="alert alert-danger py-1 mt-2">Please enter a valid email!</div>
+          }
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          minlength="6"
+          placeholder="Enter your password"
+          class="form-control form-control-lg rounded-3"
+          [(ngModel)]="authreq.password"
+          #password="ngModel"
+        />
+        @if(password.invalid && (password.dirty || password.touched)) {
+          @if(password.errors?.['required']) {
+            <div class="alert alert-danger py-1 mt-2">Password is required!</div>
+          }
+          @if(password.errors?.['minlength']) {
+            <div class="alert alert-danger py-1 mt-2">Password must be at least 6 characters.</div>
+          }
+        }
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label for="phone" class="form-label fw-semibold">Phone</label>
+        <input
+          type="text"
+          id="phone"
+          name="phone"
+          placeholder="Enter your phone number"
+          class="form-control form-control-lg rounded-3"
+          [(ngModel)]="authreq.phone"
+        />
+      </div>
+
+      <!-- Role -->
+      <div class="mb-3">
+        <label for="role" class="form-label fw-semibold">Role</label>
+        <select
+          id="role"
+          name="role"
+          required
+          class="form-select form-select-lg rounded-3"
+          [(ngModel)]="authreq.role"
+        >
+          <option value="customer" selected>Customer</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <!-- Address -->
+      <div class="mb-3">
+        <label for="address" class="form-label fw-semibold">Address</label>
+        <input
+          type="text"
+          id="address"
+          name="address"
+          placeholder="Enter your address"
+          class="form-control form-control-lg rounded-3"
+          [(ngModel)]="authreq.addresses[0].street"
+        />
+      </div>
+
+      <!-- Submit -->
+      <div class="d-grid mt-4">
+        <button
+          type="submit"
+          class="btn btn-success btn-lg rounded-pill shadow-sm fw-semibold"
+          [disabled]="registerForm.invalid"
+        >
+          🚀 Register
+        </button>
+      </div>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Already have an account?
+          <a routerLink="/login" class="text-primary fw-semibold text-decoration-none">Login here</a>
+        </small>
+      </div>
+    </form>
+  </div>
+</div>

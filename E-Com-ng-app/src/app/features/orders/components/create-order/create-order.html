@@ -1,0 +1,136 @@
+<div class="container my-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold display-6 text-dark">🛒 Create New Order</h1>
+    <p class="text-muted">Please provide your shipping and payment details below.</p>
+  </div>
+
+  <div class="card shadow-lg border-0 rounded-4 p-4">
+    <!-- 🏠 Shipping Address Section -->
+    <div class="mb-4">
+      <h4 class="fw-semibold text-primary mb-3">🏠 Shipping Address</h4>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <input
+            class="form-control"
+            placeholder="Street"
+            [(ngModel)]="orderRes.shippingAddress.street"
+          />
+        </div>
+        <div class="col-md-6">
+          <input
+            class="form-control"
+            placeholder="City"
+            [(ngModel)]="orderRes.shippingAddress.city"
+          />
+        </div>
+        <div class="col-md-6">
+          <input
+            class="form-control"
+            placeholder="State"
+            [(ngModel)]="orderRes.shippingAddress.state"
+          />
+        </div>
+        <div class="col-md-3">
+          <input
+            class="form-control"
+            placeholder="Postal Code"
+            [(ngModel)]="orderRes.shippingAddress.postalCode"
+          />
+        </div>
+        <div class="col-md-3">
+          <input
+            class="form-control"
+            placeholder="Country"
+            [(ngModel)]="orderRes.shippingAddress.country"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- 💳 Payment Section -->
+    <div class="mb-4">
+      <h4 class="fw-semibold text-primary mb-3">💳 Payment Details</h4>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <select class="form-select" [(ngModel)]="orderRes.payment.method">
+            <option value="">Select Method</option>
+            <option value="Card">Card</option>
+            <option value="UPI">UPI</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <input
+            class="form-control"
+            placeholder="Transaction ID"
+            [(ngModel)]="orderRes.payment.transactionId"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- 📦 Items Section -->
+    <div class="mb-4">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4 class="fw-semibold text-primary mb-0">📦 Items</h4>
+        <!-- Optional Add button -->
+        <!-- <button class="btn btn-outline-success btn-sm" (click)="onCreateOrder()">➕ Add Item</button> -->
+      </div>
+
+      @for (item of orderRes.items; track $index) {
+  <div class="border rounded-4 p-3 mb-3 shadow-sm bg-light">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-4">
+        <input
+          class="form-control"
+          placeholder="Product Name"
+          [(ngModel)]="item.name"
+        />
+      </div>
+      <div class="col-md-2">
+        <input
+          class="form-control"
+          type="number"
+          placeholder="Qty"
+          [(ngModel)]="item.quantity"
+        />
+      </div>
+      <div class="col-md-3">
+        <input
+          class="form-control"
+          type="number"
+          placeholder="Price"
+          [(ngModel)]="item.price"
+        />
+      </div>
+      <div class="col-md-3 text-end">
+        <button
+          class="btn btn-outline-danger rounded-5 btn-sm px-3"
+          (click)="removeItem($index)"
+        >
+          ❌ Remove
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+    <!-- 💰 Total and Submit -->
+    <div class="d-flex justify-content-between align-items-center mt-4">
+      <h4 class="fw-bold text-dark mb-0">Total: <span class="text-success">₹{{ orderRes.totalAmount }}</span></h4>
+      <button
+        class="btn btn-success btn-lg rounded-5 shadow-sm px-4"
+        [class.disabled]="!orderRes.shippingAddress.street"
+        [class.disabled]="!orderRes.shippingAddress.postalCode"
+        [class.disabled]="!orderRes.payment.method"
+        
+
+
+        (click)="onCreateOrder()"
+       
+      >
+        ✅ Place Order
+      </button>
+    </div>
+  </div>
+</div>

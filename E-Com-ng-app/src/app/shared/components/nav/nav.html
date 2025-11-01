@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-info shadow sticky-top py-2">
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <!-- Left section: Sidebar toggle + Brand -->
+    <div class="d-flex align-items-center">
+      <!-- Sidebar toggle button: visible only on small screens -->
+      <button
+        class="btn btn-outline-light d-lg-none me-2 px-3 py-2 rounded-circle"
+        (click)="toggleSidebar()"
+        id="toggleSidebar"
+        title="Toggle Menu"
+      >
+        <i class="bi bi-list fs-5"></i>
+      </button>
+
+      <!-- Brand / Logo -->
+      <a class="navbar-brand fw-bold fs-4 text-light" routerLink="/">
+        🛍️ MyShop
+      </a>
+    </div>
+
+    <!-- Right section: Cart icon -->
+    <div class="d-flex align-items-center ms-auto">
+      <a
+        class="btn btn-outline-light position-relative rounded-pill px-3 py-2 d-flex align-items-center gap-2"
+        routerLink="/carts"
+        title="View Cart"
+      >
+        <i class="bi bi-cart3 fs-5"></i>
+        <span
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger shadow-sm"
+          style="font-size: 0.9rem; min-width: 24px;"
+        >
+          {{ cartLength || 0 }}
+        </span>
+      </a>
+    </div>
+  </div>
+</nav>

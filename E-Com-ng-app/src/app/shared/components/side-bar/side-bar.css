@@ -1,0 +1,101 @@
+/* === Base Sidebar Styles === */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  background-color: #2c3e50;
+  color: white;
+  z-index: 1060;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+/* Sidebar hidden (mobile default) */
+@media (max-width: 991px) {
+  .sidebar {
+    left: -260px;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+  }
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  background-color: #34495e;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Sidebar Links */
+.sidebar .nav-link {
+  color: #ecf0f1 !important;
+  padding: 12px 15px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #dfe6ee;
+  color: #080909 !important;
+  transform: translateX(5px);
+}
+
+/* Backdrop (for mobile only) */
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1055;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.sidebar-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* === Main Content Adjustment === */
+.main-content {
+  transition: margin-left 0.3s ease-in-out;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 1rem;
+}
+
+/* When sidebar is visible (desktop) */
+@media (min-width: 992px) {
+  .main-content {
+    margin-left: 260px;
+  }
+
+  .sidebar {
+    left: 0;
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+}

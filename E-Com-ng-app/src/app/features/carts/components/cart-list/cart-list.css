@@ -1,0 +1,9 @@
+.cart-container {
+  min-height: 400px;  /* keeps consistent layout height */
+  transition: all 0.2s ease-in-out;
+}
+
+.cart-item {
+  transition: transform 0.2s ease-in-out, opacity 0.2s;
+}
+

@@ -1,0 +1,13 @@
+/* Optional: navbar styling */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+/* Sidebar always open on large screens */
+@media (min-width: 992px) {
+  .sidebar {
+    transform: translateX(0) !important;
+    position: relative;
+  }
+}

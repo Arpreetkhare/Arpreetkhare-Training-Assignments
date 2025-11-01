@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Hamburger Button -->
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+    <div class="div">
+        <!-- Sidebar -->
+        <div class="side-bar">
+            <!-- DUKAAN with Icon -->
+            <h1 id="h1Tag">
+                <span class="material-icons dukaan-icon">store</span>
+                DUKAAN
+            </h1>
+            <ul class="sidebar-menu">
+                <li class="active"><span class="material-icons">dashboard</span> Dashboard</li>
+                <li><span class="material-icons">bar_chart</span> Statistics</li>
+                <li><span class="material-icons">payment</span> Payment</li>
+                <li><span class="material-icons">receipt</span> Transactions</li>
+                <li><span class="material-icons">inventory</span> Products</li>
+                <li><span class="material-icons">people</span> Customers</li>
+                <li><span class="material-icons">message</span> Messages</li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <p><span class="material-icons">settings</span> Settings</p>
+                <p><span class="material-icons">logout</span> Logout</p>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Area -->
+        <div class="main">
+            <!-- Top Cards -->
+            
+            
+            <div class="top1-bar card">
+                <h3>Today's Sales</h3>
+                <p class="amount">$20.4K</p>
+                <p class="desc">We have sold 123 items</p>
+                <!-- new avatar above Today's Sales -->
+            <div class="sales-avatar">
+            <img src="media/image.png" alt="Sales Profile">
+            </div>
+
+            </div>
+
+            <div class="top2-bar card">
+                <h3>Today's Revenue</h3>
+                <p class="amount">$8.2K</p>
+                <p class="desc">Available to payout</p>
+                <div class="sales-avatar">
+            <img src="media/image copy.png" alt="Sales Profile">
+            </div>
+            </div>
+
+            <div class="top3-bar card">
+                <h3>In Escrow</h3>
+                <p class="amount">$18.2K</p>
+                <p class="desc">Available to payout</p>
+                <div class="sales-avatar">
+            <img src="media/image copy 2.png" alt="Sales Profile">
+            </div>
+
+            </div>
+
+            <!-- Revenue Chart Section -->
+            <!--new-->
+            <!--new total revenue section-->
+            <div class="mid1-bar card">
+            <h3>Total Revenue</h3>
+            <p class="desc">$50.4K <span class="growth">↑5% than last month</span></p>
+            
+            <div class="chart-legend">
+                <div><span class="dot profit-dot"></span> Profit</div>
+                <div><span class="dot loss-dot"></span> Loss</div>
+            </div>
+            
+            <div class="chart-placeholder">
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:90px;"></div>
+                    <div class="loss" style="height:70px;"></div>
+                </div>
+                <span>Jan</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:100px;"></div>
+                    <div class="loss" style="height:80px;"></div>
+                </div>
+                <span>Feb</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:95px;"></div>
+                    <div class="loss" style="height:65px;"></div>
+                </div>
+                <span>Mar</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:110px;"></div>
+                    <div class="loss" style="height:85px;"></div>
+                </div>
+                <span>Apr</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:75px;"></div>
+                    <div class="loss" style="height:55px;"></div>
+                </div>
+                <span>May</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:60px;"></div>
+                    <div class="loss" style="height:40px;"></div>
+                </div>
+                <span>Jun</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:85px;"></div>
+                    <div class="loss" style="height:60px;"></div>
+                </div>
+                <span>Jul</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:95px;"></div>
+                    <div class="loss" style="height:70px;"></div>
+                </div>
+                <span>Aug</span>
+                </div>
+
+                <div class="bar">
+                <div class="bars">
+                    <div class="profit" style="height:90px;"></div>
+                    <div class="loss" style="height:65px;"></div>
+                </div>
+                <span>Sep</span>
+                </div>
+            </div>
+
+           
+            </div>
+
+            <!-- Most Sold Items -->
+            <!--new-->
+            <div class="mid2-bar card">
+                <h3>Most Sold Items</h3>
+                <div class="progress-group">
+                    <p>Jeans <span>70%</span></p>
+                    <div class="progress"><div class="fill" style="width:70%"></div></div>
+
+                    <p>Shirts <span>40%</span></p>
+                    <div class="progress"><div class="fill" style="width:40%"></div></div>
+
+                    <p>Belts <span>60%</span></p>
+                    <div class="progress"><div class="fill" style="width:60%"></div></div>
+
+                    <p>Caps <span>80%</span></p>
+                    <div class="progress"><div class="fill" style="width:80%"></div></div>
+
+                    <p>Others <span>20%</span></p>
+                    <div class="progress"><div class="fill" style="width:20%"></div></div>
+                </div>
+            </div>
+
+            <!-- Latest Orders -->
+            <!--new-->
+            <div class="bottom-bar card">
+                <h3>Latest Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Products</th>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer Name</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="data">
+                        <tr>
+                            <td>iPhone 13 Pro</td><td>#11232</td><td>Jun 29, 2022</td><td>Aftaq Karim</td><td class="status delivered">Delivered</td><td>$400</td><td>...</td>
+                            
+                        </tr>
+                        <tr>
+                            <td>MacBook Pro</td><td>#11232</td><td>Jun 29, 2022</td><td>Aftaq Karim</td><td class="status pending">Pending</td><td>$288</td><td>...</td>
+                        </tr>
+                        <tr>
+                            <td>Apple Watch</td><td>#11232</td><td>Jun 29, 2022</td><td>Aftaq Karim</td><td class="status canceled">Canceled</td><td>$500</td><td>...</td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft Book</td><td>#11232</td><td>Jun 29, 2022</td><td>Aftaq Karim</td><td class="status delivered">Delivered</td><td>$100</td><td>...</td>
+                        </tr>
+                        <tr>
+                            <td>Apple Pen</td><td>#11232</td><td>Jun 29, 2022</td><td>Aftaq Karim</td><td class="status delivered">Delivered</td><td>$60</td><td>...</td>
+                        </tr>
+                        <tr>
+                            <td>Airpods</td><td>#11232</td><td>Jun 29, 2022</td><td>Aftaq Karim</td><td class="status delivered">Delivered</td><td>$80</td><td>...</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+<script>
+    
+  function toggleSidebar() {
+  const sidebar = document.querySelector('.side-bar');
+  const root = document.querySelector('.div');
+  const isActive = sidebar.classList.toggle('active');
+  
+  if (isActive) {
+    root.classList.add('sidebar-open');
+    document.body.style.overflow = 'hidden';
+  } else {
+    root.classList.remove('sidebar-open');
+    document.body.style.overflow = '';
+  }
+}
+
+// Close sidebar when clicking outside on mobile
+document.addEventListener('click', function(event) {
+  const sidebar = document.querySelector('.side-bar');
+  const menuBtn = document.querySelector('.menu-btn');
+  const isMobile = window.innerWidth <= 768;
+  
+  if (isMobile && sidebar.classList.contains('active') && 
+      !sidebar.contains(event.target) && 
+      !menuBtn.contains(event.target)) {
+    toggleSidebar();
+  }
+});
+
+
+</script>    
+</body>
+</html>

@@ -1,0 +1,23 @@
+.order-card {
+  transition: all 0.3s ease-in-out;
+  border-radius: 15px;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.order-items-list {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.order-items-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.order-items-list::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 5px;
+}

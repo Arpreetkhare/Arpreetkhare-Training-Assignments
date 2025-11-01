@@ -1,0 +1,23 @@
+/* Add to your component CSS */
+.carousel-img-wrapper {
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+}
+
+.carousel-img-wrapper img {
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.no-image-placeholder {
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}

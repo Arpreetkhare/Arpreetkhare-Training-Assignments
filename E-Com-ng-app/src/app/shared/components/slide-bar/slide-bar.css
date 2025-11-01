@@ -1,0 +1,7 @@
+.carousel-img {
+  height: 420px;          /* All images will have equal height */
+  width: 100%;
+  object-fit: cover;      /* Ensures the image fills area without distortion */
+  border-radius: 8px;     /* Optional for smooth edges */
+}
+

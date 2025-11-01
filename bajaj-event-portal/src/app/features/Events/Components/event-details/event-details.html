@@ -1,0 +1,44 @@
+<p>event-details works!</p>
+
+@if(event){
+    <h1>{{title + event.eventName}}</h1>
+    <hr>
+    <!-- <h6>{{subtitle}}</h6> -->
+    <table class="table table-hover table-striped">
+        <tbody>
+            <tr>
+                <th>Event id</th>
+                <td><span> {{event.eventId}}</span></td>
+            </tr>
+             <tr>
+                <th>Event description</th>
+                <td><span> {{event.description}}</span></td>
+            </tr>
+             <tr>
+                <th>Event startDate</th>
+                <td><span> {{event.startDate}}</span></td>
+            </tr>
+             <tr>
+                <th>Event endDate</th>
+                <td><span> {{event.endDate}}</span></td>
+            </tr>
+             <tr>
+                <th>Event Name</th>
+                <td><span> {{event.eventName}}</span></td>
+            </tr>
+             <tr>
+                <th>Event Fees</th>
+                <td><span> {{event.fees}}</span></td>
+            </tr>
+              <tr>
+                <th>Event Logo</th>
+                <td><img [src]="event.logo" alt="Text in-place"></td>
+            </tr>
+
+            <!-- <button class="btn btn-primary" (click)="onEventProcessEmit()">Confirm</button> -->
+        </tbody>
+   
+
+
+    </table>
+}
